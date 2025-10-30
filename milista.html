@@ -1,0 +1,172 @@
+<!--<h3>Lista dinámica con JavaScript</h3>
+<ul id="lista"></ul>
+<button id="agregar">Agregar elemento</button>
+<script>
+const lista = document.getElementById("lista");
+const boton = document.getElementById("agregar");
+let contador = 1;
+boton.addEventListener("click", () => {
+// Crear un nuevo elemento <li>
+const nuevoElemento = document.createElement("li");
+//nuevoElemento.textContent = `Elemento ${contador}`;
+nuevoElemento.setAttribute("class", `Elemento ${contador}`);
+
+const nuevaImagen = document.createElement("nuevaImagen");
+nuevaImagen.setAttribute("src", "https://www.google.com/imgres?q=sevilla%20fc&imgurl=https%3A%2F%2Fccairesur.com%2Fwp-content%2Fuploads%2F2023%2F03%2Fsevilla-1.png&imgrefurl=https%3A%2F%2Fccairesur.com%2Ftiendas%2Fsevilla-fc%2F&docid=NAICI1D0MlhVjM&tbnid=6rDg-YvflL0UKM&vet=12ahUKEwj4u8Xmv8uQAxW5VqQEHarYCBsQM3oECCwQAA..i&w=300&h=282&hcb=2&ved=2ahUKEwj4u8Xmv8uQAxW5VqQEHarYCBsQM3oECCwQAA");
+nuevaImagen.appendChild(nuevaImagen);
+
+
+contador++;
+// Insertar el nuevo elemento al final de la lista
+lista.appendChild(nuevoElemento);
+
+});
+</script>-->
+<!--<div id="tarjeta">
+    <h4 class="titulo">Producto original</h4>
+    <p class="precio">Precio: 10 €</p>
+</div>
+
+<button id="duplicar">Duplicar producto</button>
+
+<script>
+    const tarjeta = document.getElementById("tarjeta");
+    const boton = document.getElementById("duplicar");
+
+    boton.addEventListener("click", () => {
+        // Clonamos la tarjeta completa
+        const clon = tarjeta.cloneNode(true);
+        // Modificamos el contenido del clon
+        clon.querySelector(".titulo").textContent = "Producto clonado";
+        clon.querySelector(".precio").textContent = "Precio: 15 €";
+    // Añadimos el clon al documento
+    document.body.appendChild(clon);
+});
+</script>-->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo completo: Generación dinámica de contenido HTML desde JavaScript</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 2rem;
+        }
+
+        .tarjeta {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">Ejemplo completo: DOM y JavaScript</h2>
+        <!-- Contenedor donde se generarán los elementos -->
+        <div id="contenedor" class="row"></div>
+        <!-- Botones de acción -->
+        <div class="text-center mt-4">
+            <button id="btnAgregar" class="btn btn-success me-2">Agregar tarjeta</button>
+            <button id="btnClonar" class="btn btn-warning me-2">Clonar última tarjeta</button>
+            <button id="btnEliminar" class="btn btn-danger">Eliminar última tarjeta</button>
+        </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Código JavaScript -->
+    <script>
+        // 1️⃣Acceso al contenedor principal
+        const contenedor = document.getElementById("contenedor");
+        // Contador para identificar las tarjetas
+        let contador = 1;
+        // 2️⃣Función para crear una nueva tarjeta Bootstrap
+        function crearTarjeta(nombre, descripcion, color = "primary") {
+            // Crear columna
+            const col = document.createElement("div");
+            col.classList.add("col-md-4");
+            // Crear la tarjeta
+            const tarjeta = document.createElement("div");
+            tarjeta.classList.add("card", "text-white", `bg-${color}`, "tarjeta", "shadow");
+            // Añadir atributos personalizados
+            tarjeta.setAttribute("data-id", contador);
+
+            // Crear el cuerpo de la tarjeta
+            const cuerpo = document.createElement("div");
+            cuerpo.classList.add("card-body");
+
+            // Crear título y texto
+            const titulo = document.createElement("h5");
+            titulo.classList.add("card-title");
+            titulo.textContent = nombre;
+            const texto = document.createElement("p");
+            texto.classList.add("card-text");
+            texto.textContent = descripcion;
+
+            // Insertar los elementos dentro de la estructura
+            cuerpo.append(titulo, texto);
+            tarjeta.appendChild(cuerpo);
+            col.appendChild(tarjeta);
+            // Insertar la tarjeta en el DOM
+            contenedor.appendChild(col);
+        }
+        // 3️⃣Evento para agregar nuevas tarjetas
+        document.getElementById("btnAgregar").addEventListener("click", () => {
+            crearTarjeta(
+                `Tarjeta ${contador}`,
+                "Esta tarjeta fue creada dinámicamente con JavaScript.",
+                ["primary", "success", "info", "secondary", "dark"][contador % 5]
+            );
+            contador++;
+        });
+        // 4️⃣Evento para clonar la última tarjeta
+        document.getElementById("btnClonar").addEventListener("click", () => {
+            const tarjetas = contenedor.querySelectorAll(".card");
+            if (tarjetas.length === 0) return alert("No hay tarjetas para clonar.");
+            const ultima = tarjetas[tarjetas.length - 1];
+            const clon = ultima.cloneNode(true); // Clon profundo
+            clon.querySelector(".card-title").textContent = `Tarjeta clonada ${contador}`;
+            clon.querySelector(".card-text").textContent = "Soy una copia modificada.";
+            clon.setAttribute("data-id", contador);
+            const col = document.createElement("div");
+            col.classList.add("col-md-4");
+            col.appendChild(clon);
+            contenedor.appendChild(col);
+            contador++;
+        });
+        // 5️⃣Evento para eliminar la última tarjeta
+        document.getElementById("btnEliminar").addEventListener("click", () => {
+            const columnas = contenedor.querySelectorAll(".col-md-4");
+            if (columnas.length === 0) return alert("No hay tarjetas que eliminar.");
+            
+            const ultimaColumna = columnas[columnas.length - 1];
+            ultimaColumna.remove(); // Elimina directamente del DOM
+            contador--;
+        //Crear imagen, clonar imagen y eliminar imagen con este mismo formato
+        const imagen  = createElement("imagen");
+        imagen.classList.add(imagen);
+
+        document.getElementById("AgregarImagen").addEventListener("click", () =>{
+            crearImagen(
+                `Imagen ${contadorImagen}`,
+                "Esta imagen fue creada satisfactoriamente",
+                ["primary", "success", "info", "secondary", "dark"][contador % 5]
+            );
+            contadorImagen++;
+        });
+
+        document.getElementById("Clonar").addEventListener("click", () => {
+            const imagenes = contenedor.querySelectorAll(".imagen");
+            if (imagenes.length === 0) return alert("No hay imagenes");
+        })
+
+        });
+    </script>
+</body>
+
+</html>
